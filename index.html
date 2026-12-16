@@ -18,7 +18,8 @@ body{
     radial-gradient(500px 260px at 10% 0,rgba(34,211,238,.14),transparent),
     radial-gradient(500px 260px at 100% 0,rgba(139,92,246,.16),transparent),
     var(--bg);
-  display:flex; align-items:center; justify-content:center; padding:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:14px;
 }
 .box{
   width:100%; max-width:350px;
@@ -29,18 +30,12 @@ body{
 }
 .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
 
-/* ЛОГОТИП КАК НА САЙТЕ */
 .logo-glass{
-  font-size:18px;
-  font-weight:900;
-  font-style:italic;
-  letter-spacing:-.6px;
-  line-height:1;
+  font-size:18px; font-weight:900; font-style:italic;
+  letter-spacing:-.6px; line-height:1;
   background:linear-gradient(90deg,#3ee6a8 0%,#22d3ee 55%,#38bdf8 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  color:transparent;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
   filter:drop-shadow(0 0 8px rgba(34,211,238,.16));
   user-select:none;
 }
@@ -81,6 +76,17 @@ body{
   background:#0b1220; cursor:pointer;
 }
 .btn.go{background:linear-gradient(90deg,var(--ok),var(--accent)); border:none; color:#04110c}
+
+/* ФУТЕР */
+.footer{
+  margin-top:14px;
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.footer b{color:#cfe0f5; font-weight:700}
+.footer .sep{opacity:.45; margin:0 6px}
 </style>
 </head>
 <body>
@@ -103,6 +109,13 @@ body{
     <a class="btn go" href="https://5gwr3fmn-6767.eun1.devtunnels.ms/" target="_blank" rel="noopener">🪟 Перейти на сайт</a>
     <button class="btn" onclick="check()">↻</button>
   </div>
+</div>
+
+<div class="footer">
+  © 2026 GlassSite<br>
+  <span class="sep">•</span> Все права защищены Vova0x0 <span class="sep">•</span><br>
+  Glass version<br>
+  <b>by Vova0x0</b>
 </div>
 
 <script>
