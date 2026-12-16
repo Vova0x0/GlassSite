@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlassSite · статус</title>
+<style>
+:root{--bg:#070b12;--panel:#0f1622;--line:#1d2a3a;--txt:#eaf2ff;--muted:#7c8da6;--ok:#22c55e;--bad:#ef4444;--accent:#22d3ee}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Tahoma,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(500px 260px at 10% 0,rgba(34,211,238,.14),transparent),radial-gradient(500px 260px at 100% 0,rgba(139,92,246,.16),transparent),var(--bg);color:var(--txt);display:flex;align-items:center;justify-content:center;padding:14px}
+.box{width:100%;max-width:350px;background:rgba(15,22,34,.92);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.name{font-size:15px;font-weight:800}.name span{color:var(--accent)}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;border:1px solid var(--line);background:#0b1220;color:var(--muted)}
+.state.ok{color:var(--ok);border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08)}
+.state.bad{color:var(--bad);border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.state.ok .dot{animation:p 1.2s infinite}@keyframes p{50%{opacity:.3}}
+.url{font-size:10px;color:var(--muted);word-break:break-all;margin-bottom:8px}
+.ping{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:8px;padding:7px 10px;border-radius:8px;background:#0b1220;border:1px solid var(--line)}
+.ping span:first-child{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.ping b{font-weight:800}
+.ping b.ok{color:var(--ok)}
+.ping b.bad{color:var(--bad)}
+.bar{height:3px;border-radius:99px;background:#0b1220;border:1px solid var(--line);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8b5cf6);transition:width .25s linear}
+.btns{display:flex;gap:6px}
+.btn{flex:1;padding:9px;border-radius:8px;font-size:11px;font-weight:800;text-decoration:none;text-align:center;border:1px solid var(--line);color:#fff;background:#0b1220;cursor:pointer}
+.btn.go{background:linear-gradient(90deg,var(--ok),var(--accent));border:none;color:#04110c}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <div class="name">Glass<span>Site</span></div>
+    <div class="state" id="st"><span class="dot"></span><span id="txt">проверка…</span></div>
+  </div>
+  <div class="url">https://5gwr3fmn-6767.eun1.devtunnels.ms/</div>
+  <div class="ping">
+    <span>пинг</span>
+    <b id="ping">—</b>
+  </div>
+  <div class="bar"><i id="p"></i></div>
+  <div class="btns">
+    <a class="btn go" href="https://5gwr3fmn-6767.eun1.devtunnels.ms/" target="_blank" rel="noopener">🪟 Перейти на сайт</a>
+    <button class="btn" onclick="check()">↻</button>
+  </div>
+</div>
+<script>
+const URL='https://5gwr3fmn-6767.eun1.devtunnels.ms/';
+const INT=15000;
+let el=0,t1,t2,online=false,redirected=false;
+const st=document.getElementById('st'),txt=document.getElementById('txt'),ping=document.getElementById('ping'),p=document.getElementById('p');
+
+async function check(){
+  online=false;
+  st.className='state';txt.textContent='проверка…';
+  ping.textContent='…';ping.className='';
+  const start=performance.now();
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);
+  try{
+    await fetch(URL,{mode:'no-cors',cache:'no-store',signal:c.signal});
+    clearTimeout(to);
+    const ms=Math.round(performance.now()-start);
+    online=true;
+    st.className='state ok';txt.textContent='в сети';
+    ping.textContent=ms+' мс';ping.className='ok';
+  }catch(e){
+    clearTimeout(to);
+    online=false;
+    st.className='state bad';txt.textContent='не в сети';
+    ping.textContent='—';ping.className='bad';
+  }
+  startBar();
+}
+
+function startBar(){
+  el=0;p.style.width='0';
+  clearInterval(t2);
+  t2=setInterval(()=>{
+    el+=250;
+    p.style.width=Math.min(100,el/INT*100)+'%';
+    if(el>=INT){
+      clearInterval(t2);
+      if(online && !redirected){
+        redirected=true;
+        window.location.href=URL;
+      } else if(!online){
+        check();
+      } else {
+        check();
+      }
+    }
+  },250);
+}
+
+check();
+</script>
+</body>
+</html>
